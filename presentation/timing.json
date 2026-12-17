@@ -1,0 +1,68 @@
+[
+  {
+    "id": "line",
+    "text": "Here\u2019s a line I scanned with a simulated atomic force microscope. There\u2019s a dip here on the left, and another one over here.",
+    "start": 0.3333333333333333,
+    "end": 9.566666666666666
+  },
+  {
+    "id": "cut",
+    "text": "They\u2019re both about a nanometer deep. But when I made this sample in Python, I only put in one pit.",
+    "start": 10.366666666666667,
+    "end": 18.2
+  },
+  {
+    "id": "bend",
+    "text": "The tip sits on the end of a spring. As it crosses the sample, the microscope moves up and down to keep the spring bent by the same amount.",
+    "start": 19.633333333333333,
+    "end": 29.033333333333335
+  },
+  {
+    "id": "read",
+    "text": "I\u2019m plotting that motion. So if the tip sinks into a softer material, it looks just like a change in height.",
+    "start": 30.2,
+    "end": 38.4
+  },
+  {
+    "id": "load",
+    "text": "I\u2019ll go over the same line again. The only thing I\u2019m changing here is how hard the tip presses. I\u2019ve cut the force to an eighth of what it was.",
+    "start": 39.53333333333333,
+    "end": 49.9
+  },
+  {
+    "id": "first",
+    "text": "Watch the first dip. This time it\u2019s barely a quarter of a nanometer deep.",
+    "start": 51.166666666666664,
+    "end": 57.6
+  },
+  {
+    "id": "second",
+    "text": "Now look at the second one. The two traces lie right on top of each other. That\u2019s where I cut the pit.",
+    "start": 59.46666666666667,
+    "end": 67.63333333333334
+  },
+  {
+    "id": "truth",
+    "text": "Here\u2019s the sample I gave the simulator. That patch on the left is perfectly flat. It\u2019s ten times softer than the material around it.",
+    "start": 69.46666666666667,
+    "end": 79.16666666666667
+  },
+  {
+    "id": "zero",
+    "text": "From those two scans I can work out where the surface would be if the tip exerted no force. That puts the patch back level with its neighbors.",
+    "start": 80.33333333333333,
+    "end": 89.9
+  },
+  {
+    "id": "adhere",
+    "text": "Now I\u2019ll change one thing in the sample. I\u2019m adding a small attraction between the tip and the surface. That pulls the tip further in.",
+    "start": 91.86666666666666,
+    "end": 101.46666666666667
+  },
+  {
+    "id": "finish",
+    "text": "I\u2019ve run the same calculation again, and there\u2019s still a dip on the left. Almost a third of a nanometer, on a surface I made flat.",
+    "start": 102.9,
+    "end": 112.53333333333333
+  }
+]

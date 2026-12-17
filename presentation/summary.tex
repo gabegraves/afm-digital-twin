@@ -1,0 +1,98 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[helvet]{sfmath}
+\usepackage[scaled=.94]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[margin=0.84in,top=0.74in,bottom=0.74in]{geometry}
+\usepackage{graphicx,amsmath,booktabs,microtype,caption,titlesec}
+\usepackage[hidelinks]{hyperref}
+\titleformat{\section}{\large\bfseries}{\thesection.}{.5em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\captionsetup{font={small,sf},labelfont=bf,labelsep=period,justification=justified,
+ singlelinecheck=false,skip=4pt}
+\renewcommand{\figurename}{Fig.}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{2pt}
+\setlength{\intextsep}{8pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\pagestyle{empty}
+\newcommand{\paper}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={#2}}%
+\begin{center}
+{\fontsize{16}{18.5}\selectfont\bfseries #1\par}
+\vspace{5pt}
+{\normalsize #2\par}
+{\small Microscopy Hackathon 3, Project #3\par}
+\end{center}}
+\newcommand{\refs}{\section*{References}\small\setlength{\parindent}{0pt}}
+\begin{document}
+\paper{Separating indentation from surface height in a digital twin of an atomic force microscope}{Gabe Graves}{2.7}
+
+\section*{Abstract}
+In contact mode atomic force microscopy (AFM), a soft inclusion can appear as a depression. We simulated two scans across a flush inclusion and a 1~nm recess. Reducing the load from 1 to 0.125~nN reduced the apparent depth of the inclusion from 0.967 to 0.242~nm. The recess retained its full depth. Extrapolation to zero load recovered the profile to within 2~pm in slow scans without adhesion. An attraction of 0.25~nN left a false depression of 0.297~nm.
+
+\section{Methods}
+We built an AFM digital twin with a Python interface for specifying the height, reduced modulus and adhesion at each pixel. The 800~nm line contained two features of width 160~nm (Fig.~1a). The reduced modulus was 0.1~GPa in the inclusion and 1~GPa elsewhere.
+
+We integrated the motion of a damped cantilever~[1] (1~N/m, 80~kHz, quality factor 3) in 96 steps per period. The contact controller updated the scanner once per period from the mean deflection. Proportional, integral and derivative gains were 0.18, 0.55 and 0.02~nm/nN per update. The scanner time constant was 3~\textmu s. We allowed 24 periods (300~\textmu s) or one period (12.5~\textmu s) per pixel.
+
+For a spherical tip of radius $R$ (30~nm) in nonadhesive contact with an elastic half-space of reduced modulus $E_{\mathrm r}$, the Hertz relation~[2] gives the equilibrium scanner position $z$ as
+\begin{equation}
+z+\frac{F}{k}=h-\left(\frac{3F}{4E_{\mathrm r}\sqrt{R}}\right)^{2/3},
+\end{equation}
+where $h$ is the unloaded height, $F$ the applied load and $k$ the spring constant. We added the deflection $F/k$ to each scanner reading and extrapolated linearly in $F^{2/3}$ to zero load at each pixel. This procedure requires no prior estimate of the local modulus.
+
+\section{Results}
+At 1~nN the apparent depths differed by 0.033~nm (Fig.~1b). Reducing the load eightfold reduced indentation fourfold. The tip indented the rim and floor equally, preserving the recess depth. In tapping mode at 3.2~nm amplitude the inclusion appeared 1.58~nm deep.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.90\linewidth]{contact.png}
+\caption{Simulated AFM profiles at 5~nm spacing and 24 updates per pixel. (a) Unloaded surface. (b) Scans at two loads without adhesion. (c) Extrapolated profiles with and without adhesion. Each profile is relative to its first 20 pixels. Depths are averages over the central 17 pixels of each feature.}
+\end{figure}
+\clearpage
+
+\noindent With 24 updates per pixel and no adhesion, the maximum height error was 1.61~pm. Doubling the integration steps changed the result by less than 0.01~pm. Since both calculations use the Hertz law, the agreement tests the numerical implementation and feedback response.
+
+We predicted the scanner position at 0.5~nN from the two scans, then simulated a third scan at that load. Table~1 compares prediction and height errors.
+
+\begin{table}[!ht]
+\centering
+\caption{Maximum absolute errors over 161 pixels in the predicted scanner position at 0.5~nN and the unloaded surface height before subtracting the rim height.}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Dwell (\textmu s) & Adhesion (nN) & Scan error (pm) & Height error (pm) \\
+\midrule
+300 & 0 & 0.38 & 1.61 \\
+12.5 & 0 & 265 & 1,041 \\
+300 & 0.25 & 23.4 & 378 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=.89\linewidth]{feedback.png}
+\caption{Feedback at the left edge of the recess (dotted line). (a) Forward and reverse scanner positions at 1~nN with one update per pixel, relative to the left rim. (b) Mean force over the last period at each pixel at 0.125~nN. In the faster scan, contact is lost from 480 to 535~nm.}
+\end{figure}
+
+With only one update per pixel, the forward and reverse scans differed by the full depth of the recess at its edge (Fig.~2a). At 0.125~nN the tip lost contact for 12 consecutive pixels (Fig.~2b).
+
+At the longer dwell time, adding a constant attraction of 0.25~nN in contact left an apparent depression of 0.297~nm over the inclusion (Fig.~1c). The maximum absolute height error was 378~pm. The 81~pm difference arises from referencing the profile to the rim.
+
+\section{Discussion}
+Slower scanning reduced the feedback error. Adhesion changed the force balance even at equilibrium. The repulsive force must balance both the applied load and the attraction. Using the applied load alone gave an incorrect intercept despite close agreement at the intermediate load. Measuring adhesion independently would allow a test of this explanation.
+
+The model assumes a local elastic half-space and omits tip convolution, viscoelasticity and noise. Table~1 gives simulation errors. Instrument resolution remains untested.
+
+\refs
+[1] H.~V. Guzman, P.~D. Garcia and R. Garcia. \href{https://doi.org/10.3762/bjnano.6.36}{Dynamic force microscopy simulator (dForce): A tool for planning and understanding tapping and bimodal AFM experiments}. Beilstein J. Nanotechnol. 6, 369--379 (2015).
+
+[2] M. Stekelenburg. \href{https://pure.tue.nl/ws/files/46802646/544101-1.pdf}{Elasticity measurements with AFM on cardiac cells}. Master's thesis, Eindhoven University of Technology (2000), Ch.~5, Eq.~5.2a.
+
+\textbf{Reproduction.} Run \texttt{python demo.py}, then \texttt{python verify.py replay}. The simulation used Python 3.12 on a CPU and requires no trained model.
+
+\textbf{Acknowledgments.} Boris Slautin proposed the challenge. GPT-6.3 Astra drafted the text and assisted with code. Inkling v4.2 and Smaug helped edit the text. Chatterbox synthesized the narration.
+\end{document}
