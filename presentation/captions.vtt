@@ -1,115 +1,100 @@
 WEBVTT
 
-00:00:00.333 --> 00:00:04.543
-Here’s a line I scanned with a
-simulated atomic force microscope.
+00:00:00.400 --> 00:00:04.230
+Here’s a line I scanned with a simulated atomic force
 
-00:00:04.588 --> 00:00:07.463
-There’s a dip here on the left,
+00:00:04.230 --> 00:00:07.843
+microscope. There’s a dip on the left, and another
 
-00:00:07.508 --> 00:00:09.725
-and another one over here.
+00:00:07.843 --> 00:00:08.686
+over here.
 
-00:00:10.367 --> 00:00:13.167
-They’re both about a nanometer deep.
+00:00:09.033 --> 00:00:12.640
+They’re both about a nanometer deep. I built this
 
-00:00:13.212 --> 00:00:15.867
-But when I made this sample in Python,
+00:00:12.640 --> 00:00:16.393
+digital twin with separate models of the sample and
 
-00:00:15.912 --> 00:00:18.348
-I only put in one pit.
+00:00:16.393 --> 00:00:19.089
+microscope. I gave it just one pit.
 
-00:00:19.633 --> 00:00:22.043
-The tip sits on the end of a spring.
+00:00:19.500 --> 00:00:23.560
+The tip sits on a spring. The scanner moves to keep
 
-00:00:22.088 --> 00:00:24.263
-As it crosses the sample,
+00:00:23.560 --> 00:00:27.819
+the bend constant. If the tip sinks in, I see a dip.
 
-00:00:24.308 --> 00:00:26.603
-the microscope moves up and down
+00:00:28.167 --> 00:00:32.211
+Here are two passes at a much lighter load. Watch the
 
-00:00:26.648 --> 00:00:29.208
-to keep the spring bent by the same amount.
+00:00:32.211 --> 00:00:36.026
+faster one. The force drops to zero. The tip loses
 
-00:00:30.200 --> 00:00:31.800
-I’m plotting that motion.
+00:00:36.026 --> 00:00:38.130
+contact for twelve pixels.
 
-00:00:31.845 --> 00:00:35.860
-So if the tip sinks into a softer material,
+00:00:38.567 --> 00:00:42.078
+Now I’ll keep the scan slow. With the Python A P I,
 
-00:00:35.905 --> 00:00:38.553
-it looks just like a change in height.
+00:00:42.078 --> 00:00:45.022
+I’ll cut the original load to one eighth.
 
-00:00:39.533 --> 00:00:41.833
-I’ll go over the same line again.
+00:00:45.333 --> 00:00:49.202
+Watch the first dip. This time it’s barely a quarter
 
-00:00:41.878 --> 00:00:44.013
-The only thing I’m changing here
+00:00:49.202 --> 00:00:50.809
+of a nanometer deep.
 
-00:00:44.058 --> 00:00:46.233
-is how hard the tip presses.
+00:00:51.267 --> 00:00:54.983
+Now look at the second one. See how the two traces lie
 
-00:00:46.278 --> 00:00:50.060
-I’ve cut the force to an
-eighth of what it was.
+00:00:54.983 --> 00:00:58.424
+right on top of each other? That’s where I cut the
 
-00:00:51.167 --> 00:00:53.177
-Watch the first dip.
+00:00:58.424 --> 00:00:58.820
+pit.
 
-00:00:53.222 --> 00:00:57.750
-This time it’s barely a
-quarter of a nanometer deep.
+00:00:59.267 --> 00:01:03.113
+Here’s the sample I gave the simulator. That patch on
 
-00:00:59.467 --> 00:01:01.567
-Now look at the second one.
+00:01:03.113 --> 00:01:06.886
+the left is perfectly flat. Its elastic modulus is a
 
-00:01:01.612 --> 00:01:05.427
-The two traces lie right
-on top of each other.
+00:01:06.886 --> 00:01:08.385
+tenth of the rim’s.
 
-00:01:05.472 --> 00:01:07.789
-That’s where I cut the pit.
+00:01:08.733 --> 00:01:11.968
+From those two scans, I can estimate the surface
 
-00:01:09.467 --> 00:01:11.847
-Here’s the sample I gave the simulator.
+00:01:11.968 --> 00:01:15.406
+height at zero load. That puts the patch level with
 
-00:01:11.892 --> 00:01:15.657
-That patch on the left is perfectly flat.
+00:01:15.406 --> 00:01:16.469
+the rim again.
 
-00:01:15.702 --> 00:01:19.330
-It’s ten times softer than
-the material around it.
+00:01:16.867 --> 00:01:20.192
+Now I’ll add a little attraction and repeat both
 
-00:01:20.333 --> 00:01:22.593
-From those two scans I can work out
+00:01:20.192 --> 00:01:23.794
+scans. At half a nanonewton, my prediction matches a
 
-00:01:22.638 --> 00:01:26.373
-where the surface would be
-if the tip exerted no force.
+00:01:23.794 --> 00:01:26.842
+third scan to within twenty-three point four
 
-00:01:26.418 --> 00:01:30.071
-That puts the patch back
-level with its neighbors.
+00:01:26.842 --> 00:01:27.724
+picometers.
 
-00:01:31.867 --> 00:01:34.307
-Now I’ll change one thing in the sample.
+00:01:28.233 --> 00:01:31.276
+My estimate for the flat patch is three hundred
 
-00:01:34.352 --> 00:01:38.877
-I’m adding a small attraction
-between the tip and the surface.
+00:01:31.276 --> 00:01:34.641
+seventy-eight picometers too low. That leaves nearly
 
-00:01:38.922 --> 00:01:41.639
-That pulls the tip further in.
+00:01:34.641 --> 00:01:38.007
+three hundred picometers of false dip below the rim.
 
-00:01:42.900 --> 00:01:45.180
-I’ve run the same calculation again,
+00:01:38.007 --> 00:01:41.308
+I’d measure the pull-off force before trusting that
 
-00:01:45.225 --> 00:01:47.780
-and there’s still a dip on the left.
-
-00:01:47.825 --> 00:01:50.370
-Almost a third of a nanometer,
-
-00:01:50.415 --> 00:01:52.685
-on a surface I made flat.
-
+00:01:41.308 --> 00:01:41.687
+dip.

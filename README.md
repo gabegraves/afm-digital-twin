@@ -1,6 +1,6 @@
 # Separating indentation from surface height in a digital twin of an atomic force microscope
 
-Gabe Graves · [Microscopy Hackathon 3, challenge 2.7](https://github.com/KalininGroup/2026_ML_for_Microscopy/blob/main/2.%20Physics%20Discovery/2.7_Build%20a%20Physics-Based%20AFM%20Digital%20Twin/2.7_README.md)
+Gabe Graves (Trained Matter) · [Microscopy Hackathon 3, challenge 2.7](https://github.com/KalininGroup/2026_ML_for_Microscopy/blob/main/2.%20Physics%20Discovery/2.7_Build%20a%20Physics-Based%20AFM%20Digital%20Twin/2.7_README.md)
 
 An atomic force microscope presses down on a flat, soft insert and a real pit. At one nanonewton, the two features look almost identical. At one eighth of the load, only the first dip shrinks. Try changing the sample or the feedback loop to see when this test stops working.
 
