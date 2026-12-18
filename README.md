@@ -45,7 +45,7 @@ In the full scan, the amplitude settles at 3.20 nm over both materials. The phas
 
 ## What the numbers mean
 
-The 800 nm line has 161 positions. A flush insert occupies [160, 320) nm and a 1 nm pit occupies [480, 640) nm. Depth is the mean scanner height across x = 0…95 nm minus the mean over the central 17 positions of each feature. The film uses the mean of the first 20 positions as the reference for each trace.
+The 800 nm line has 161 positions. A flush insert occupies [160, 320) nm and a 1 nm pit occupies [480, 640) nm. Depth is the mean scanner height across x = 0…95 nm minus the mean over the central 17 positions of each feature.
 
 | Contact scan | Soft patch depth | Real pit depth |
 | --- | ---: | ---: |
@@ -92,7 +92,7 @@ For a convergence check, run `python demo.py --out replay/fine --steps 192` and 
 
 These are noiseless simulations. The inverse calculation shares the forward model's contact law. The sample is a sequence of local elastic half-spaces, with no lateral convolution, creep, drift, detector noise or higher flexural modes. Treat the discontinuities as idealized changes between pixels. No hardware calibration or experiment is claimed.
 
-Boris Slautin proposed the challenge. Gabe Graves is the solo entrant. GPT-6.3 Astra assisted with the simulator, tests, analysis, report and film. Inkling v4.2 and Smaug assisted with editing the paper. Chatterbox generated the narration. The simulator makes no model calls.
+Boris Slautin proposed the challenge. Gabe Graves is the solo entrant. GPT-6.3 Astra assisted with the simulator, tests, analysis and report. Inkling v4.2 and Smaug assisted with editing the paper. Claude Fable 5.2 wrote the narration and assembled the film. The narration is synthetic speech in a voice cloned from Gabe Graves's own recording. The simulator makes no model calls.
 
 The contact law follows [Stekelenburg, chapter 5, equation 5.2a](https://pure.tue.nl/ws/files/46802646/544101-1.pdf#page=34). For the driven oscillator and different force models, see [Guzman et al., dForce](https://doi.org/10.3762/bjnano.6.36).
 
@@ -107,15 +107,7 @@ pdflatex -halt-on-error summary.tex
 pdflatex -halt-on-error summary.tex
 ```
 
-The film follows the same line at 1 and 0.125 nN. The drawing of the tip exaggerates vertical motion. The final pair of scans adds 0.25 nN of adhesion to show why the flat insert still appears recessed after the two-load correction.
-
-To rebuild the film from the project root, install Cairo, FFmpeg (including FFprobe and libx264), Liberation Sans and Liberation Mono. The renderer reads the supplied [scan data](data/scans.csv) and [cue times](presentation/timing.json). It copies the narration from the packaged film without re-encoding it.
-
-```sh
-uv run --python 3.12 presentation/film.py --out replay.mp4
-```
-
-For captions, load [captions.vtt](presentation/captions.vtt) in your player. To use a new synchronized recording, pass `--audio narration.wav` and choose a new output filename.
+The film replays the supplied [scan data](data/scans.csv) at 1 and 0.125 nN, then adds 0.25 nN of adhesion to show why the flat insert still appears recessed after the two-load correction. The cantilever cross sections and the closing force–distance curve are schematics. The third-scan error it quotes comes from `verify.py`. The film is supplied as rendered. For captions, load [captions.vtt](presentation/captions.vtt) in your player.
 
 ## Offline replay on December 17, 2026
 
