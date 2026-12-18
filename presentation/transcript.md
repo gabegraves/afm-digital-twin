@@ -7,7 +7,7 @@ Microscopy Hackathon 3, Project 2.7
 
 Everything shown is simulation from the Python digital twin; no instrument data appear. Plots and numbers are the supplied scans in [data/scans.csv](../data/scans.csv); the third-scan prediction error comes from the verifier's additional simulation ([verify.py](../verify.py)). The cantilever cross sections (0:00–0:16.8 and 0:30.7–0:43.2) and the closing force–distance curve (1:43.0–1:56.0) are schematics.
 
-The narration is synthetic speech. Times mark where each passage starts.
+Times mark where each passage starts.
 
 **0:00.4**  Hi, I'm Gabe Graves from Trained Matter. An atomic force microscope maps the surface by dragging a sharp tip across it and recording the height. But when that height trace dips, there are two explanations. The surface is lower there, or it's only softer.
 

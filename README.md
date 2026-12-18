@@ -92,7 +92,7 @@ For a convergence check, run `python demo.py --out replay/fine --steps 192` and 
 
 These are noiseless simulations. The inverse calculation shares the forward model's contact law. The sample is a sequence of local elastic half-spaces, with no lateral convolution, creep, drift, detector noise or higher flexural modes. Treat the discontinuities as idealized changes between pixels. No hardware calibration or experiment is claimed.
 
-Boris Slautin proposed the challenge. Gabe Graves is the solo entrant. GPT-6.3 Astra assisted with the simulator, tests, analysis and report. Inkling v4.2 and Smaug assisted with editing the paper. Claude Fable 5.2 wrote the narration and assembled the film. The narration is synthetic speech in a voice cloned from Gabe Graves's own recording. The simulator makes no model calls.
+Boris Slautin proposed the challenge. Gabe Graves is the solo entrant. The simulator makes no model calls.
 
 The contact law follows [Stekelenburg, chapter 5, equation 5.2a](https://pure.tue.nl/ws/files/46802646/544101-1.pdf#page=34). For the driven oscillator and different force models, see [Guzman et al., dForce](https://doi.org/10.3762/bjnano.6.36).
 
